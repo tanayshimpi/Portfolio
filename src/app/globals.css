@@ -1,18 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #080b12;
-  --color-surface: #101522;
-  --color-foreground: #f5f7fa;
-  --color-muted: #929baa;
-  --color-subtle: #647084;
-  --color-cyan: #00e5ff;
-  --color-violet: #8b5cf6;
-  --color-amber: #ffb547;
-  --color-accent: #00e5ff;
+  --color-background: #060507;
+  --color-surface: #0d0b10;
+  --color-foreground: #f2eee8;
+  --color-muted: #a39ea8;
+  --color-subtle: #6e6974;
+  --color-accent: #c9a0f0;
   --color-coral: #ff5c5c;
-  --color-hairline: rgba(245, 247, 250, 0.08);
-  --color-hairline-hover: rgba(0, 229, 255, 0.32);
+  --color-hairline: rgba(242, 238, 232, 0.08);
+  --color-hairline-hover: rgba(201, 160, 240, 0.3);
 
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
@@ -42,39 +39,27 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-cyan);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* Selective command-centre glassmorphism */
 .glass-window {
-  background: linear-gradient(
-    180deg,
-    rgba(16, 21, 34, 0.72) 0%,
-    rgba(8, 11, 18, 0.64) 100%
-  );
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  background: rgba(16, 13, 20, 0.58);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
   border: 1px solid var(--color-hairline);
-  box-shadow:
-    inset 0 1px 0 rgba(245, 247, 250, 0.06),
-    0 20px 45px -24px rgba(0, 0, 0, 0.75);
-  transition:
-    border-color 0.25s var(--ease-precision),
-    box-shadow 0.25s var(--ease-precision);
+  box-shadow: inset 0 1px 0 rgba(242, 238, 232, 0.06);
+  transition: border-color 0.25s var(--ease-precision);
 }
 
 .glass-window:hover,
 .glass-window:focus-within {
   border-color: var(--color-hairline-hover);
-  box-shadow:
-    inset 0 1px 0 rgba(0, 229, 255, 0.12),
-    0 24px 55px -24px rgba(0, 229, 255, 0.14);
 }
 
 .hairline-divider {
-  border-top: 1px solid rgba(245, 247, 250, 0.08);
+  border-top: 1px solid rgba(242, 238, 232, 0.08);
 }
 
 .mono-label {
@@ -106,10 +91,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(146, 155, 170, 0.28);
+  background: rgba(242, 238, 232, 0.18);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-cyan);
+  background: var(--color-accent);
 }

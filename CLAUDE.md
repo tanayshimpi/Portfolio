@@ -1,34 +1,51 @@
-# CLAUDE.md — NEXUS: Intelligence in Motion (Tanay Nitin Shimpi)
+# CLAUDE.md — SIGNAL TO DECISION (Tanay Nitin Shimpi)
 
-## 1. Mission & Identity
-Interactive 3D command-centre portfolio for **Tanay Nitin Shimpi**, PGDM Research & Business Analytics (Welingkar Institute of Management Development and Research / WeSchool, 2026–28). Prior experience: 24 months as Frontend Developer + 13 months as Project Intern at OneOpen Educare Federation (React.js, AWS, NGINX, Tutor Open edX).
+## 1. Identity & Positioning
+Editorial, scroll-driven 3D portfolio for **Tanay Nitin Shimpi** — PGDM Research & Business Analytics (WeSchool, 2026–2028) & B.E. Artificial Intelligence & Data Science (K.K. Wagh, 2024). Prior experience: Frontend Developer (May 2024 – May 2026) and Project Intern (March 2023 – April 2024) at OneOpen Educare Federation.
 
-- **Brand:** `NEXUS` — *Intelligence in Motion.*
-- **Philosophy:** *"I build intelligent systems that turn data into decisions and operations into outcomes."*
-- **Five Interconnected Engines:** AI (Intelligence Engine) · Operations (Execution Engine) · Analytics (Insight Engine) · Finance (Decision Engine) · Engineering (Infrastructure Engine).
+- **Concept:** `SIGNAL TO DECISION` — *"From raw data to meaningful impact."*
+- **Core Philosophy:** *"I think like an analyst and ship like an engineer."*
+- **Positioning:** Finance & Analytics | Operations | Artificial Intelligence | Technology.
 
-## 2. Tech Stack
-- **Framework:** Next.js 16 (App Router) + React 19 + TypeScript (`strict: true`)
-- **Styling:** Tailwind CSS v4 (`@theme inline` in `src/app/globals.css`)
-- **Typography:** Self-hosted `next/font/local` (Instrument Serif normal + italic) + `geist/font` (`GeistSans`, `GeistMono`) — zero external font requests
-- **3D / WebGL:** React Three Fiber v9 + `@react-three/drei` v10 + `three` (`NexusCoreScene.tsx`, single persistent lazy-loaded canvas, `dpr={[1, 2]}`)
-- **Motion & Scroll:** GSAP ScrollTrigger + Lenis smooth scroll
-- **State:** Zustand (`src/store/useScrollProgress.ts` — `progress`, `stage`, `activeEngine`, `reducedMotion`)
-- **Charts:** Recharts (data visualizations for Delivery Analytics)
-- **Deploy Target:** Vercel
+## 2. Visual System (Strict Discipline)
+- **Background:** `#060507` (surface `#0D0B10`)
+- **Primary Text:** `#F2EEE8` (muted `#A39EA8`, subtle `#6E6974`)
+- **Sole Primary Accent:** Lavender `#C9A0F0` (the luminous thread)
+- **Semantic Exception:** Coral `#FF5C5C` ONLY for bad, late, or problematic data. Zero other decorative accents.
+- **Typography (`next/font`):** `Instrument Serif` (normal + italic for emphasis words), `Geist` (`geist/font/sans`), `Geist Mono` (`geist/font/mono`).
 
-## 3. Design System
-- **Background:** `#080B12` (primary), `#101522` (secondary surface)
-- **Accents:** Electric Cyan `#00E5FF`, Violet `#8B5CF6`, Amber `#FFB547`, Coral `#FF5C5C` (alert/late-data only)
-- **Text:** `#F5F7FA` (primary), `#929BAA` (secondary), `#647084` (subtle)
+## 3. Architecture
+```text
+docs/design-principles.md
+public/{images,models,icons,resume}
+src/
+  app/{layout.tsx,page.tsx,globals.css,fonts.ts,styleguide/page.tsx}
+  components/
+    ui/          # GlassWindow, SectionHeader, BlurReveal, StatCounter, MonoLabel, Button, Tag, HairlineDivider
+    navigation/  # TopNav, Loader
+    layout/      # SmoothScrollProvider
+    canvas/      # ThreadCanvas, ThreadGeometry, SceneRegistry, scenes/{Signal,Capital,Flow,Intelligence,Build}Scene
+  sections/      # Hero, Signal, Capital, Flow, Intelligence, Build, Journey, Achievements, Contact
+  content/resume.ts
+  lib/{animation.ts,motion.ts,constants.ts,utils.ts}
+  store/scroll-store.ts
+```
 
-## 4. Strict Data & Privacy Rules
-1. **Single Source of Truth:** All resume copy, metrics, employers, education, skills, projects, and achievements live in `src/content/resume.ts`. Never hardcode copy or metrics elsewhere.
-2. **Zero Fabrication:** Every number matches `TanayMasterResume.pdf` verbatim. Never invent metrics or live deployment URLs. Missing links stay `"TODO"`.
-3. **PII Prohibition:** NEVER include date of birth, phone number, or home address anywhere in the codebase, metadata, or JSON-LD.
+## 4. Strict Data, Privacy & Integrity Rules
+1. **Single Source of Truth:** ALL resume facts live in `src/content/resume.ts` (`profile`, `education`, `experience`, `internship`, `skills`, `projects`, `achievements`, `contact`). Never hardcode copy or numbers in components.
+2. **Zero Fabrication:** Never invent metrics, employers, dates, URLs, or bull/bear arguments. Preserve both `"40+ ratios computed"` and `"39 of 59 matched Bloomberg within rounding"` with an explicit `TODO` to validate the full reconciliation table. Mark simulated results explicitly as simulated. Represent `202421030713A` as a published **Design Patent Application** (not awarded).
+3. **PII Prohibition:** NEVER include date of birth, phone number, or home address anywhere.
 
-## 5. Commands & Deployment
-- `npm run dev` — local dev server (`PORT=3001`)
-- `npm run typecheck` — `tsc --noEmit`
-- `npm run build` — production build (`npx next build --webpack` also supported offline)
-- Commit after each phase.
+## 5. Performance & Accessibility
+- **One persistent lazy-loaded WebGL canvas** (`ThreadCanvas.tsx`, `ssr: false`, `dpr <= 2`, GPU points/instancing, adaptive mobile counts, static gradient thread under `prefers-reduced-motion` or missing WebGL).
+- **Accessibility:** Semantic HTML, keyboard nav, visible `#C9A0F0` focus rings, WCAG AA contrast, full HTML fallbacks for interactive 3D scenes.
+
+## 6. Phased Workflow (Plan Mode Required Before Each Phase)
+- Phase 0: Design Research & Foundation (current)
+- Phase 1: Design System, Layout Shell, Loader & `/styleguide`
+- Phase 2: The Thread Engine (`ThreadCanvas`, `ThreadGeometry`, `SceneRegistry`, 6 stations, Dev HUD)
+- Phase 3: Hero (20k GPU particle cloud + OpsPilot mini panel)
+- Phase 4: Five Acts (4A Signal → 4B Capital → 4C Flow → 4D Intelligence → 4E Build)
+- Phase 5: Journey & Finale (chronological milestones, Achievements, ring-to-`TS` fold, Contact)
+- Phase 6: Audit & Deployment (Lighthouse, bundle, a11y, SEO, Vercel docs)
+- **Commit after every phase.**

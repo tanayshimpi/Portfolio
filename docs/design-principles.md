@@ -1,123 +1,62 @@
-# Design Principles — Signal to Decision
+# Design Principles — SIGNAL TO DECISION
 
-*Extracted from reference studies (**Vesper**, **Relay**, **Helion / AI Studio** via GetLayers) and adapted into an original design system for Tanay Shimpi's portfolio. Nothing is cloned; only structural, optical, and kinetic principles carry over.*
+*Foundational design system for Tanay Nitin Shimpi's portfolio ("From raw data to meaningful impact").*
+
+> **Reference Audit Note:** No local `/references` screenshot directory was present on disk during Phase 0, and `getlayers.ai` blocks direct automated page inspection. Rather than fabricating observations from unviewed screenshots, the principles below synthesize the accessible GetLayers descriptions for **Vesper**, **Relay**, and **AI Studio / Helion** alongside the explicit visual and motion specifications in the Master Creative Development Brief.
 
 ---
 
-## 1. Reference Synthesis (Underlying Principles)
+## 1. Ten Core Design Principles
 
-| Reference | Core Principle Extracted | Application in *Signal to Decision* |
+1. **Pacing & Visual Storytelling:** Every viewport holds one clear focal idea. Each of the five acts (**Signal → Capital → Flow → Intelligence → Build**) gets generous scroll runway so the lavender thread visibly transforms before the visitor reads metrics.
+2. **One-Accent-Colour Discipline:** Near-black `#060507` ground, bone-white `#F2EEE8` ink, neutral greys for hierarchy, and **one brand accent: lavender `#C9A0F0`**. Coral `#FF5C5C` is strictly a semantic data exception for late, bad, or problematic values—never decorative.
+3. **Glass Windows & Translucent Surfaces:** Frosted dark glass (`rgba(16, 13, 20, 0.58)`, `backdrop-filter: blur(18px)`), `1px` hairline border (`rgba(242, 238, 232, 0.08)`), subtle specular top edge, and damped cursor micro-tilt (`<= 2.5deg`). Used selectively so typography remains razor-sharp.
+4. **Blur-to-Sharp Content Reveals:** Sections enter slightly defocused (`blur(8px)`, `opacity: 0`, `translateY(18px)`) and lock into sharp focus (`cubic-bezier(0.16, 1, 0.3, 1)`), echoing an optical lens resolving raw noise into clarity.
+5. **Scroll-Driven 3D Storytelling:** One persistent WebGL canvas runs behind the entire site. One physical lavender thread travels through six connected camera stations along a `CatmullRomCurve3`—never separate disconnected 3D widgets per section.
+6. **Editorial Typography Contrast:** High-contrast `Instrument Serif` display headlines (italic lavender for selected emphasis words) paired with neo-grotesque `Geist` body copy (`tabular-nums`) and `Geist Mono` uppercase micro-labels.
+7. **Loader Choreography:** A thin lavender circular SVG ring counts `0 → 100`, contracts, and folds into the `TS` monogram before dissolving into the Hero—never artificially delaying ready content, and bypassed under `prefers-reduced-motion`.
+8. **Whitespace & Spacing Rhythm:** 4px/8px spatial grid, `max-w-7xl` container (`px-6 sm:px-10 lg:px-14`), generous `py-28` section cadence, and max `65ch` body measure.
+9. **Motion Hierarchy:** Motion feels like a calibrated mechanical instrument, not a showcase of springs or bounces. The 3D thread carries primary motion; HTML overlays remain calm and predictable.
+10. **Interaction Subtlety:** Cursor parallax, hover border highlights (`rgba(201, 160, 240, 0.3)`), and interactive analytical controls (staffing slider, Ops Copilot demo, node expansion) reward exploration without compromising readability.
+
+---
+
+## 2. Colour System & Contrast
+
+| Token | Value | Role |
 | :--- | :--- | :--- |
-| **Vesper** | A living particle field in darkness that breathes organically, responds subtly to pointer movement, and resolves from chaos into coherent geometry (orb → spiral → thinking lattice). | The luminous lavender thread begins as noisy tangled particles (raw data) and resolves into structured analytical, financial, operational, neural, and engineering forms as the user scrolls. |
-| **Relay** | Editorial SaaS precision: crisp `1px` hairlines, translucent glass windows, disciplined micro-labels, generous negative space, and calm typographic hierarchy where numbers read effortlessly. | Case-study cards, KPI readouts, DuPont/delivery metrics, and technical architecture specs live inside dark frosted glass windows separated by hairline rules. |
-| **Helion / AI Studio** | One continuous, cinematic scroll-driven WebGL scene behind the page; restrained violet bloom; camera choreography that flies smoothly through acts without cutting or resetting the canvas. | A single persistent, lazy-loaded `<Canvas>` runs full-bleed behind HTML sections, morphing seamlessly across all five acts before looping into a ring and folding into the `TS` monogram. |
+| `--color-background` | `#060507` | Primary page & WebGL void |
+| `--color-surface` | `#0D0B10` | Elevated dark surface |
+| `--color-foreground` | `#F2EEE8` | Primary bone-white text (>17:1 contrast on `#060507`) |
+| `--color-muted` | `#A39EA8` | Secondary copy (WCAG AA compliant) |
+| `--color-subtle` | `#6E6974` | Tertiary metadata & indices |
+| `--color-accent` | `#C9A0F0` | **Sole primary accent** (lavender thread, active states, emphasis) |
+| `--color-coral` | `#FF5C5C` | **Semantic data exception only** (late orders, SLA breaches, negative variance) |
+| `--color-hairline` | `rgba(242, 238, 232, 0.08)` | `1px` structural borders & dividers |
 
 ---
 
-## 2. Pacing & Five-Act Scroll Choreography
-
-The entire page is a single continuous narrative (`progress: 0.00 → 1.00`) driven by Lenis smooth scroll and GSAP ScrollTrigger:
-
-1. **Prologue / Hero (`0.00 – 0.12`)**: Noisy, tangled lavender particles representing raw, uncleaned data settle into one luminous, taut thread.
-2. **Act I — Signal (`0.12 – 0.28`)**: *Analytics & BI.* Thousands of instanced data points form a structured distribution; late/anomalous orders glow coral (`#FF5C5C`) against the lavender field.
-3. **Act II — Capital (`0.28 – 0.45`)**: *Finance.* Concentric DuPont decomposition rings and a crisp 3D bar skyline representing margin, turnover, and valuation comparisons.
-4. **Act III — Flow (`0.45 – 0.62`)**: *Operations.* Animated agents moving through discrete queues and dark-store nodes, visibly smoothing bottlenecks under load.
-5. **Act IV — Intelligence (`0.62 – 0.78`)**: *AI.* A luminous neural lattice with subtle signal pulses across nodes and edges.
-6. **Act V — Build (`0.78 – 0.92`)**: *Technology.* Braided code strands and a calm orbital stack ring.
-7. **Resolution (`0.92 – 1.00`)**: The thread loops into a closed lavender ring and folds cleanly into the `TS` monogram above the contact/footer closure.
-
-**Pacing rule:** Never crowd two focal shifts into the same viewport. Each act gets generous vertical runway (`100vh–140vh`) so the user sees the 3D transition complete before reading dense metrics.
+## 3. Typography System (`next/font`)
+- **Display:** `Instrument Serif` (400 normal + 400 italic, self-hosted via `next/font/local`).
+- **UI & Body:** `Geist` (`geist/font/sans`, weights 400–600, `tabular-nums` for metrics).
+- **Data Labels:** `Geist Mono` (`geist/font/mono`, uppercase `0.72rem`, `0.14em` tracking).
 
 ---
 
-## 3. One-Accent Color Discipline
-
-Strict restraint signals analytical rigor. No gradients of rainbow neon, no secondary brand hues, no decorative color badges.
-
-| Token | Hex / Value | Role |
-| :--- | :--- | :--- |
-| `--color-bg` | `#060507` | Primary canvas & page void (near-black with a hint of violet warmth) |
-| `--color-surface` | `#0D0B10` | Elevated opaque surface fallback |
-| `--color-glass` | `rgba(18, 15, 22, 0.56)` | Translucent glass window fill |
-| `--color-fg` | `#F2EEE8` | Primary bone-white typography (contrast > 17:1 on `#060507`) |
-| `--color-muted` | `#A39EA8` | Secondary body copy & descriptions (AA >= 7.2:1 on `#060507`) |
-| `--color-subtle` | `#6E6974` | Tertiary metadata & captions (AA >= 4.5:1 on `#060507` when used at >= 14px or paired carefully; never use below AA) |
-| `--color-accent` | `#C9A0F0` | **Sole brand accent** — the luminous thread, active focus rings, key highlights, primary chart series |
-| `--color-coral` | `#FF5C5C` | **Semantic data alert only** — late deliveries, SLA breaches, negative variance. Never used for decoration or buttons |
-| `--color-hairline` | `rgba(242, 238, 232, 0.08)` | `1px` glass borders and section dividers |
-| `--color-hairline-hover` | `rgba(201, 160, 240, 0.28)` | Subtle lavender edge highlight on interactive hover/focus |
+## 4. Scroll Choreography & 6 Stations
+1. **Hero (`0.00 – 0.14`)**: Turbulent 20k GPU particle cloud organizing into the lavender thread.
+2. **Act 01 — Signal (`0.14 – 0.30`)**: 50,000-order dataset universe; `56.3%` late orders glow coral `#FF5C5C`.
+3. **Act 02 — Capital (`0.30 – 0.46`)**: Interlocking 3D DuPont rings + HAL peer benchmarking skyline.
+4. **Act 03 — Flow (`0.46 – 0.64`)**: Flagship OpsPilot 3D dark-store twin with branching moving agents.
+5. **Act 04 — Intelligence (`0.64 – 0.80`)**: Neural lattice branching into 4 interactive AI nodes.
+6. **Act 05 — Build (`0.80 – 0.92`)**: Code strands & 3D technology constellation + OneOpen experience.
+7. **Finale (`0.92 – 1.00`)**: Thread loops into a ring and folds into the `TS` monogram.
 
 ---
 
-## 4. Typography Contrast
-
-Three distinct typographic voices create immediate editorial authority without ornamentation, all self-hosted via `next/font/google`:
-
-- **Display / Editorial Headlines — `Instrument Serif`** (`400` normal + `400` italic):
-  - High-contrast serif at large scale (`clamp(2.5rem, 6vw, 5.5rem)`, `line-height: 1.02`, `letter-spacing: -0.02em`).
-  - Use *italic* sparingly on 1–2 emphasis words per headline to create cadence (e.g., *"From raw signal to *decisive* action."*).
-- **UI & Body — `Geist`** (`400`, `500`, `600`):
-  - Clean neo-grotesque for paragraphs, navigation, and structured lists (`1rem` / `16px` base, `line-height: 1.6`, max measure `65ch`).
-  - Use `font-variant-numeric: tabular-nums` on KPI counters and tables.
-- **Data & Micro-Labels — `Geist Mono`** (`400`, `500`):
-  - Small uppercase labels (`0.75rem`, `letter-spacing: 0.12em`), act indices (`ACT 01 / SIGNAL`), timestamps, ratios, and code tags.
-
----
-
-## 5. Glass Windows, Hairlines & Depth
-
-- **Glass Window Primitive**:
-  - `background: rgba(18, 15, 22, 0.56)`
-  - `backdrop-filter: blur(18px) saturate(120%)`
-  - `border: 1px solid rgba(242, 238, 232, 0.08)`
-  - Top specular hairline inset (`inset 0 1px 0 rgba(242, 238, 232, 0.06)`) to catch ambient dark light.
-  - **Pointer micro-tilt**: Subtle 3D perspective tilt toward the cursor (`max ±2.5deg`), damped smoothly, disabled on touch devices and under `prefers-reduced-motion`.
-- **Hairline Dividers**: `1px solid rgba(242, 238, 232, 0.07)` spanning section boundaries and card internals—no heavy shadows or thick borders.
-- **Layering**: WebGL canvas sits fixed at `z-0` (`pointer-events: none`); HTML content flows above at `z-10`; persistent navigation and loader sit at `z-40` / `z-50`.
-
----
-
-## 6. Motion Grammar & Blur-to-Sharp Reveals
-
-Motion should feel like an optical lens locking focus or a calibrated mechanical instrument—never bouncy or playful.
-
-- **Blur-to-Sharp Entrance**:
-  - Initial state: `opacity: 0`, `filter: blur(8px)`, `transform: translateY(18px)`.
-  - Settled state: `opacity: 1`, `filter: blur(0px)`, `transform: translateY(0)`.
-  - Easing: `cubic-bezier(0.16, 1, 0.3, 1)` over `0.75s–0.9s`. Stagger children by `60–80ms` max.
-- **Number Count-Ups**:
-  - Trigger once when a metric enters the viewport (`0 → target`, `1.0s–1.4s`, `power3.out`, preserving exact decimal precision and units from `src/content/resume.ts`).
-- **Smooth Scroll**:
-  - Lenis synchronized with GSAP `ScrollTrigger.update` via a single `requestAnimationFrame` loop; disabled automatically when `prefers-reduced-motion: reduce` is active.
-- **Reduced Motion Fallback**:
-  - All blur/translate reveals render immediately sharp at `opacity: 1`.
-  - Count-ups show final values immediately.
-  - Glass tilt is disabled.
-  - WebGL switches to a static, low-cost lavender frame or clean CSS radial fallback.
-
----
-
-## 7. Loader Choreography
-
-1. Full-screen `#060507` veil renders an SVG lavender ring (`#C9A0F0`, `1.5px` stroke) with a `Geist Mono` counter (`00` → `100`, announced via `aria-live="polite"`).
-2. As the counter reaches `100`, the ring stroke completes and morphs/folds smoothly via SVG path/transform choreography into the **"TS"** monogram.
-3. The veil dissolves out of focus (`opacity: 1 → 0`) into the Hero scene in under `1.8s` total.
-4. **Non-blocking & WebGL-independent**: Pure SVG + CSS/GSAP; skipped immediately on `prefers-reduced-motion: reduce` or repeat in-session visits.
-
----
-
-## 8. Spacing, Grid & Visual Restraint
-
-- **Base Grid**: `4px` micro / `8px` macro rhythm.
-- **Container**: `max-w-7xl` (`1280px`) centered, `px-6 sm:px-10 lg:px-16`.
-- **Section Rhythm**: `py-24 md:py-36` vertical breathing room so the 3D thread remains visible in negative space alongside editorial blocks.
-- **Asymmetric Framing**: Alternate left/right editorial columns over the canvas so the central/offset lavender thread never clashes with body text legibility.
-
----
-
-## 9. Performance & Accessibility Guardrails
-
-- **One Persistent Canvas**: Lazy-loaded (`next/dynamic` with `ssr: false`); never mount separate `<Canvas>` instances per section.
-- **Geometry Budget**: Use `THREE.Points` / `THREE.InstancedMesh` for large particle/dot counts; cap `dpr={[1, 2]}`; apply subtle selective bloom only (`luminanceThreshold` high enough to avoid muddy haze).
-- **Targets**: `>= 90` Lighthouse Performance on desktop; steady `60fps` on a mid-tier laptop; simplified low-particle or static fallback on mobile.
-- **Accessibility**: Semantic landmarks (`<header>`, `<main>`, `<section>`, `<footer>`), skip-to-content link, full keyboard navigation with visible `#C9A0F0` focus rings, WCAG AA contrast across all text, and 100% content readability if WebGL is unavailable.
+## 5. What We Deliberately Avoid
+- Stacking multiple competing 3D primitives at the origin or using oversized additive blobs that blow out into white distortion.
+- Generic space-themed starfields, gaming neon gradients, or unrelated per-section WebGL canvases.
+- Arbitrary skill percentage bars, fabricated metrics, invented bull/bear arguments, or unverified live URLs.
+- Locking essential resume information exclusively inside WebGL without an accessible HTML equivalent.
+- Any personal PII (date of birth, phone number, home address) anywhere in code, metadata, or public assets.
