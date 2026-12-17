@@ -91,6 +91,20 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(
+                new CustomEvent("nexus:open-command-palette")
+              )
+            }
+            aria-label="Open command palette"
+            title="Command Palette (Cmd+K)"
+            className="hidden cursor-pointer items-center gap-1.5 rounded-full border border-hairline bg-surface/70 px-3 py-1.5 font-mono text-[11px] tracking-[0.1em] text-muted transition-colors hover:border-cyan/50 hover:text-cyan sm:inline-flex"
+          >
+            <span>⌘K</span>
+          </button>
+
           <a
             href="#contact"
             className="rounded-full border border-cyan/40 bg-cyan/10 px-4 py-1.5 font-mono text-[11px] tracking-[0.14em] uppercase text-cyan transition-colors hover:bg-cyan hover:text-background"

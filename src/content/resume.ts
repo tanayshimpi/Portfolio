@@ -135,8 +135,8 @@ export const resume: ResumeData = {
     email: "2rba2026-tanay.shimpi@welingkar.org",
     links: {
       linkedin: "TODO",
-      github: "TODO",
-      resumePdf: "TODO",
+      github: "https://github.com/tanayshimpi",
+      resumePdf: "/resume",
     },
     hobbies: [
       { name: "Cooking", lens: "Iterative experimentation with timing, balance, and precision." },

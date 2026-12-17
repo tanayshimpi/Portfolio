@@ -58,8 +58,6 @@ export function HeroSection() {
             {hasResumePdf ? (
               <a
                 href={resume.profile.links.resumePdf}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="rounded-full border border-hairline bg-surface/70 px-6 py-3 font-mono text-xs tracking-[0.14em] uppercase text-foreground backdrop-blur-sm transition-colors hover:border-cyan/60 hover:text-cyan"
               >
                 Download Resume

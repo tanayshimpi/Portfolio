@@ -92,6 +92,8 @@ export function NexusCoreScene({
 
   const targetCoreColor = useMemo(() => new THREE.Color(COLORS.violet), []);
   const targetEdgeColor = useMemo(() => new THREE.Color(COLORS.cyan), []);
+  const lastEngineRef = useRef<string>("intelligence");
+  const switchPulseRef = useRef<number>(0);
 
   const { nodePositions, edgeGeometry } = useMemo(() => {
     const nodeCount = 72;
@@ -211,6 +213,13 @@ export function NexusCoreScene({
     const t = state.clock.elapsedTime;
     const smooth = Math.min(1, delta * 3.5);
 
+    if (lastEngineRef.current !== activeEngine) {
+      lastEngineRef.current = activeEngine;
+      switchPulseRef.current = 1.0;
+    } else if (switchPulseRef.current > 0.001) {
+      switchPulseRef.current = Math.max(0, switchPulseRef.current - delta * 2.2);
+    }
+
     // Sync core & lattice accent tint with active NEXUS engine
     const activeDef =
       NEXUS_ENGINES.find((e) => e.id === activeEngine) ?? NEXUS_ENGINES[0];
@@ -225,9 +234,11 @@ export function NexusCoreScene({
 
     if (innerMatRef.current) {
       innerMatRef.current.color.lerp(targetCoreColor, smooth);
+      innerMatRef.current.opacity = 0.16 + switchPulseRef.current * 0.22;
     }
     if (edgeMatRef.current) {
       edgeMatRef.current.color.lerp(targetEdgeColor, smooth);
+      edgeMatRef.current.opacity = 0.22 + switchPulseRef.current * 0.18;
     }
 
     // Highlight active engine satellite node smoothly

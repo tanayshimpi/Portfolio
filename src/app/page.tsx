@@ -1,4 +1,6 @@
+import { CommandPalette } from "@/components/CommandPalette";
 import { Navbar } from "@/components/Navbar";
+import { TelemetryHud } from "@/components/TelemetryHud";
 import { AchievementsSection } from "@/sections/AchievementsSection";
 import { BeyondSection } from "@/sections/BeyondSection";
 import { ContactSection } from "@/sections/ContactSection";
@@ -12,6 +14,8 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
+      <CommandPalette />
+      <TelemetryHud />
       <main id="main-content">
         <HeroSection />
         <DnaSection />

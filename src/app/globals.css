@@ -113,3 +113,27 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-cyan);
 }
+
+@media print {
+  .no-print,
+  canvas {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .resume-sheet,
+  .resume-paper {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .resume-paper * {
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+  }
+}
