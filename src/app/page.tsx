@@ -1,12 +1,12 @@
 import { Navbar } from "@/components/Navbar";
-import { BuildSection } from "@/sections/BuildSection";
-import { CapitalSection } from "@/sections/CapitalSection";
-import { FlowSection } from "@/sections/FlowSection";
-import { FooterSection } from "@/sections/FooterSection";
+import { AchievementsSection } from "@/sections/AchievementsSection";
+import { BeyondSection } from "@/sections/BeyondSection";
+import { ContactSection } from "@/sections/ContactSection";
+import { DnaSection } from "@/sections/DnaSection";
 import { HeroSection } from "@/sections/HeroSection";
-import { IntelligenceSection } from "@/sections/IntelligenceSection";
-import { SignalSection } from "@/sections/SignalSection";
-import { TrackRecordSection } from "@/sections/TrackRecordSection";
+import { JourneySection } from "@/sections/JourneySection";
+import { ProjectUniverseSection } from "@/sections/ProjectUniverseSection";
+import { TechDnaSection } from "@/sections/TechDnaSection";
 
 export default function HomePage() {
   return (
@@ -14,14 +14,14 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <SignalSection />
-        <CapitalSection />
-        <FlowSection />
-        <IntelligenceSection />
-        <BuildSection />
-        <TrackRecordSection />
+        <DnaSection />
+        <ProjectUniverseSection />
+        <JourneySection />
+        <AchievementsSection />
+        <TechDnaSection />
+        <BeyondSection />
       </main>
-      <FooterSection />
+      <ContactSection />
     </>
   );
 }

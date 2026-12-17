@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PERFORMANCE } from "@/lib/constants";
 import { useScrollProgress } from "@/store/useScrollProgress";
-import { SignalThreadScene } from "@/components/canvas/SignalThreadScene";
+import { NexusCoreScene } from "@/components/canvas/NexusCoreScene";
 
 function detectWebGL(): boolean {
   if (typeof window === "undefined") return false;
@@ -41,26 +41,26 @@ export function WebGLCanvas() {
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            "radial-gradient(50% 45% at 72% 45%, rgba(201, 160, 240, 0.11) 0%, rgba(6, 5, 7, 0) 70%)",
+            "radial-gradient(50% 45% at 72% 42%, rgba(0, 229, 255, 0.11) 0%, rgba(139, 92, 246, 0.06) 40%, rgba(8, 11, 18, 0) 72%)",
         }}
       />
     );
   }
 
-  const particleCount = isMobile ? 1100 : 3200;
+  const particleCount = isMobile ? 700 : 1800;
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
       <Canvas
         dpr={[1, PERFORMANCE.maxDpr]}
-        camera={{ position: [0, 0, 7.6], fov: 40, near: 0.1, far: 40 }}
+        camera={{ position: [0, 0, 7.6], fov: 42, near: 0.1, far: 40 }}
         gl={{
           antialias: true,
           alpha: true,
           powerPreference: "high-performance",
         }}
       >
-        <SignalThreadScene
+        <NexusCoreScene
           particleCount={particleCount}
           isMobile={isMobile}
         />
