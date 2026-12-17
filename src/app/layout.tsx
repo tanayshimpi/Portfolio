@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { geistMono, geistSans, instrumentSerif } from "@/app/fonts";
+import { Loader } from "@/components/Loader";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { PersistentCanvas } from "@/components/canvas/PersistentCanvas";
 import { resume } from "@/content/resume";
 import "./globals.css";
 
@@ -25,7 +28,11 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        <SmoothScrollProvider>
+          <Loader />
+          <PersistentCanvas />
+          <div className="relative z-10">{children}</div>
+        </SmoothScrollProvider>
       </body>
     </html>
   );
