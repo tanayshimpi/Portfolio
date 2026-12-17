@@ -42,26 +42,25 @@ export function WebGLCanvas() {
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            "radial-gradient(60% 45% at 50% 42%, rgba(201, 160, 240, 0.12) 0%, rgba(6, 5, 7, 0) 72%)",
+            "radial-gradient(60% 45% at 50% 42%, rgba(201, 160, 240, 0.14) 0%, rgba(6, 5, 7, 0) 72%)",
         }}
       />
     );
   }
 
-  const particleCount = isMobile ? 650 : 2200;
+  const particleCount = isMobile ? 2000 : 8000;
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0"
-    >
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
       <Canvas
         dpr={[1, PERFORMANCE.maxDpr]}
-        camera={{ position: [0, 0, 6.8], fov: 45, near: 0.1, far: 50 }}
+        camera={{ position: [0, 0.25, 7.2], fov: 44, near: 0.1, far: 45 }}
         gl={{
           antialias: !isMobile,
           alpha: true,
           powerPreference: "high-performance",
+          toneMapping: 4, // ACESFilmicToneMapping
+          toneMappingExposure: 1.05,
         }}
       >
         <SignalThreadScene
