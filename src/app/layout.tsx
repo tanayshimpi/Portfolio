@@ -6,9 +6,36 @@ import { PersistentCanvas } from "@/components/canvas/PersistentCanvas";
 import { resume } from "@/content/resume";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${resume.profile.brandName} — ${resume.profile.brandTagline} | ${resume.profile.fullName}`,
   description: `${resume.profile.heroDescription} ${resume.profile.philosophy}`,
+  keywords: [
+    "Tanay Nitin Shimpi",
+    "PGDM Research & Business Analytics",
+    "WeSchool",
+    "Welingkar",
+    "AI",
+    "Operations Research",
+    "Business Analytics",
+    "Finance",
+    "Frontend Developer",
+    "Next.js",
+    "Three.js",
+  ],
+  openGraph: {
+    type: "website",
+    title: `${resume.profile.brandName} — ${resume.profile.brandTagline} | ${resume.profile.fullName}`,
+    description: resume.profile.heroDescription,
+    siteName: `${resume.profile.brandName} | ${resume.profile.displayName}`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${resume.profile.brandName} — ${resume.profile.brandTagline} | ${resume.profile.fullName}`,
+    description: resume.profile.heroDescription,
+  },
 };
 
 export default function RootLayout({

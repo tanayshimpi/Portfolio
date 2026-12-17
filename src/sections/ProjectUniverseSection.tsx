@@ -18,8 +18,10 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { resume } from "@/content/resume";
 import { COLORS } from "@/lib/constants";
 import { cn } from "@/lib/cn";
+import { useScrollProgress } from "@/store/useScrollProgress";
 
 export function ProjectUniverseSection() {
+  const setActiveEngine = useScrollProgress((state) => state.setActiveEngine);
   const flagship = resume.projects.find((p) => p.id === "opspilot");
   const otherProjects = resume.projects.filter((p) => p.id !== "opspilot");
 
@@ -277,7 +279,10 @@ export function ProjectUniverseSection() {
                 <button
                   key={project.id}
                   type="button"
-                  onClick={() => setSelectedId(project.id)}
+                  onClick={() => {
+                    setSelectedId(project.id);
+                    setActiveEngine(project.engine);
+                  }}
                   className={cn(
                     "w-full cursor-pointer rounded-xl border p-4 text-left transition-all",
                     isSelected

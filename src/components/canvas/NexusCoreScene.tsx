@@ -25,7 +25,6 @@ const DATA_VERT = /* glsl */ `
   void main() {
     vec3 pos = position;
 
-    // Gentle orbital flow along the sphere & rings
     if (uReducedMotion < 0.5) {
       float angle = uTime * (0.08 + aBand * 0.06) * (aSeed > 0.5 ? 1.0 : -1.0);
       float c = cos(angle);
@@ -41,7 +40,6 @@ const DATA_VERT = /* glsl */ `
     vec3 violet = vec3(0.545, 0.361, 0.965);
     vec3 amber = vec3(1.0, 0.710, 0.278);
 
-    // Subtle color distribution across cyan, violet, and sparse amber nodes
     vec3 baseCol = mix(cyan, violet, smoothstep(0.25, 0.75, aSeed));
     vColor = mix(baseCol, amber, step(0.90, aSeed));
 
@@ -86,10 +84,15 @@ export function NexusCoreScene({
   const ringVioletRef = useRef<THREE.Mesh>(null);
   const ringAmberRef = useRef<THREE.Mesh>(null);
   const innerCoreRef = useRef<THREE.Mesh>(null);
+  const innerMatRef = useRef<THREE.MeshBasicMaterial>(null);
+  const edgeMatRef = useRef<THREE.LineBasicMaterial>(null);
   const satelliteGroupRef = useRef<THREE.Group>(null);
+  const satelliteMeshRefs = useRef<Array<THREE.Mesh | null>>([]);
   const dataMatRef = useRef<THREE.ShaderMaterial>(null);
 
-  // Build 72 interconnected neural nodes + synaptic line geometry on a Fibonacci sphere
+  const targetCoreColor = useMemo(() => new THREE.Color(COLORS.violet), []);
+  const targetEdgeColor = useMemo(() => new THREE.Color(COLORS.cyan), []);
+
   const { nodePositions, edgeGeometry } = useMemo(() => {
     const nodeCount = 72;
     const R = 1.78;
@@ -133,7 +136,6 @@ export function NexusCoreScene({
     return { nodePositions: nPos, edgeGeometry: geom };
   }, []);
 
-  // Build fine-grain flowing data particles around the neural sphere & orbital bands
   const { particlePositions, particleSeeds, particleBands } = useMemo(() => {
     const rand = mulberry32(20260529);
     const pos = new Float32Array(particleCount * 3);
@@ -148,7 +150,6 @@ export function NexusCoreScene({
       seeds[i] = r1;
 
       if (i < particleCount * 0.65) {
-        // Outer neural cloud shell
         const phi = Math.acos(1 - 2 * r2);
         const theta = r3 * Math.PI * 2;
         const rad = 1.85 + r1 * 0.65;
@@ -157,7 +158,6 @@ export function NexusCoreScene({
         pos[i3 + 2] = rad * Math.sin(phi) * Math.sin(theta);
         bands[i] = 0.0;
       } else {
-        // Crisp equatorial data stream band
         const a = r2 * Math.PI * 2;
         const rad = 2.45 + (r3 - 0.5) * 0.45;
         pos[i3] = Math.cos(a) * rad;
@@ -174,7 +174,6 @@ export function NexusCoreScene({
     };
   }, [particleCount]);
 
-  // 5 orbiting engine satellite coordinates
   const engineSatellites = useMemo(
     () =>
       NEXUS_ENGINES.map((engine, idx) => {
@@ -207,41 +206,69 @@ export function NexusCoreScene({
   );
 
   useFrame((state, delta) => {
-    const { progress, reducedMotion } = useScrollProgress.getState();
+    const { progress, activeEngine, reducedMotion } =
+      useScrollProgress.getState();
     const t = state.clock.elapsedTime;
+    const smooth = Math.min(1, delta * 3.5);
+
+    // Sync core & lattice accent tint with active NEXUS engine
+    const activeDef =
+      NEXUS_ENGINES.find((e) => e.id === activeEngine) ?? NEXUS_ENGINES[0];
+    targetCoreColor.set(activeDef.color);
+    targetEdgeColor.set(
+      activeEngine === "operations" || activeEngine === "finance"
+        ? COLORS.amber
+        : activeEngine === "intelligence"
+          ? COLORS.violet
+          : COLORS.cyan
+    );
+
+    if (innerMatRef.current) {
+      innerMatRef.current.color.lerp(targetCoreColor, smooth);
+    }
+    if (edgeMatRef.current) {
+      edgeMatRef.current.color.lerp(targetEdgeColor, smooth);
+    }
+
+    // Highlight active engine satellite node smoothly
+    engineSatellites.forEach((sat, idx) => {
+      const mesh = satelliteMeshRefs.current[idx];
+      if (!mesh) return;
+      const isActive = sat.id === activeEngine;
+      const desired = isActive ? 1.85 + Math.sin(t * 3.2) * 0.18 : 0.9;
+      mesh.scale.setScalar(THREE.MathUtils.lerp(mesh.scale.x, desired, smooth));
+    });
 
     if (coreGroupRef.current) {
-      // Right-aligned in Hero; gently drifts deeper on scroll so content stays crystal clear
       const heroBlend = Math.max(0, 1 - progress * 4.2);
-      const targetX = isMobile ? 0 : 1.75 + (1 - heroBlend) * 0.7;
+      const targetX = isMobile ? 0 : 1.75 + (1 - heroBlend) * 0.75;
       const targetZ = -(1 - heroBlend) * 1.45;
       const targetScale = (isMobile ? 0.68 : 1.0) * (0.86 + heroBlend * 0.14);
 
       coreGroupRef.current.position.x = THREE.MathUtils.lerp(
         coreGroupRef.current.position.x,
         targetX,
-        Math.min(1, delta * 3.5)
+        smooth
       );
       coreGroupRef.current.position.z = THREE.MathUtils.lerp(
         coreGroupRef.current.position.z,
         targetZ,
-        Math.min(1, delta * 3.5)
+        smooth
       );
       coreGroupRef.current.scale.setScalar(
-        THREE.MathUtils.lerp(
-          coreGroupRef.current.scale.x,
-          targetScale,
-          Math.min(1, delta * 3.5)
-        )
+        THREE.MathUtils.lerp(coreGroupRef.current.scale.x, targetScale, smooth)
       );
 
       if (!reducedMotion) {
-        const targetRotY = t * 0.08 + progress * Math.PI * 1.2 + state.pointer.x * 0.22;
+        const targetRotY =
+          t * 0.08 + progress * Math.PI * 1.2 + state.pointer.x * 0.22;
         const targetRotX = 0.14 - state.pointer.y * 0.15;
         coreGroupRef.current.rotation.y +=
-          (targetRotY - coreGroupRef.current.rotation.y) * Math.min(1, delta * 3);
+          (targetRotY - coreGroupRef.current.rotation.y) *
+          Math.min(1, delta * 3);
         coreGroupRef.current.rotation.x +=
-          (targetRotX - coreGroupRef.current.rotation.x) * Math.min(1, delta * 3);
+          (targetRotX - coreGroupRef.current.rotation.x) *
+          Math.min(1, delta * 3);
       }
     }
 
@@ -262,14 +289,16 @@ export function NexusCoreScene({
         satelliteGroupRef.current.rotation.y = -t * 0.11;
       }
       if (innerCoreRef.current) {
-        const pulse = 1 + Math.sin(t * 1.5) * 0.04;
+        const pulse = 1 + Math.sin(t * 1.5) * 0.05;
         innerCoreRef.current.scale.setScalar(pulse);
       }
     }
 
     if (dataMatRef.current) {
       dataMatRef.current.uniforms.uTime.value = t;
-      dataMatRef.current.uniforms.uReducedMotion.value = reducedMotion ? 1.0 : 0.0;
+      dataMatRef.current.uniforms.uReducedMotion.value = reducedMotion
+        ? 1.0
+        : 0.0;
     }
   });
 
@@ -283,26 +312,25 @@ export function NexusCoreScene({
         position={[isMobile ? 0 : 1.75, 0, 0]}
         scale={isMobile ? 0.68 : 1.0}
       >
-        {/* Subtle luminous inner intelligence core */}
         <mesh ref={innerCoreRef}>
-          <sphereGeometry args={[0.55, 32, 32]} />
+          <sphereGeometry args={[0.56, 32, 32]} />
           <meshBasicMaterial
+            ref={innerMatRef}
             color={COLORS.violet}
             transparent
-            opacity={0.14}
+            opacity={0.16}
           />
         </mesh>
 
-        {/* Interconnected neural lattice edges */}
         <lineSegments geometry={edgeGeometry}>
           <lineBasicMaterial
+            ref={edgeMatRef}
             color={COLORS.cyan}
             transparent
-            opacity={0.2}
+            opacity={0.22}
           />
         </lineSegments>
 
-        {/* 72 crisp neural nodes */}
         <points>
           <bufferGeometry>
             <bufferAttribute
@@ -319,7 +347,6 @@ export function NexusCoreScene({
           />
         </points>
 
-        {/* Flowing fine-grain data particles */}
         <points frustumCulled={false}>
           <bufferGeometry>
             <bufferAttribute
@@ -345,7 +372,6 @@ export function NexusCoreScene({
           />
         </points>
 
-        {/* Three hairline orbital rings (Cyan, Violet, Amber) */}
         <mesh ref={ringCyanRef}>
           <torusGeometry args={[2.25, 0.005, 12, 160]} />
           <meshBasicMaterial color={COLORS.cyan} transparent opacity={0.32} />
@@ -359,12 +385,17 @@ export function NexusCoreScene({
           <meshBasicMaterial color={COLORS.amber} transparent opacity={0.2} />
         </mesh>
 
-        {/* Five orbiting NEXUS engine satellite nodes */}
         <group ref={satelliteGroupRef}>
-          {engineSatellites.map((sat) => (
-            <mesh key={sat.id} position={sat.position}>
+          {engineSatellites.map((sat, idx) => (
+            <mesh
+              key={sat.id}
+              ref={(el) => {
+                satelliteMeshRefs.current[idx] = el;
+              }}
+              position={sat.position}
+            >
               <sphereGeometry args={[0.052, 16, 16]} />
-              <meshBasicMaterial color={sat.color} transparent opacity={0.9} />
+              <meshBasicMaterial color={sat.color} transparent opacity={0.92} />
             </mesh>
           ))}
         </group>

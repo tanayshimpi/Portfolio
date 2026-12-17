@@ -1,5 +1,9 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   reactStrictMode: true,
-}
-export default nextConfig
+  poweredByHeader: false,
+  compress: true,
+};
+
+export default nextConfig;
