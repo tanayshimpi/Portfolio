@@ -1,12 +1,6 @@
 import { ImageResponse } from "next/og";
-import { resume } from "@/content/resume";
-import { COLORS } from "@/lib/constants";
 
-export const size = {
-  width: 64,
-  height: 64,
-};
-
+export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
 export default function Icon() {
@@ -19,16 +13,17 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: COLORS.background,
-          borderRadius: 14,
-          border: "2px solid rgba(201, 160, 240, 0.45)",
-          color: COLORS.foreground,
-          fontSize: 28,
-          fontFamily: "Georgia, serif",
+          background: "#080B12",
+          borderRadius: "50%",
+          border: "2px solid #00E5FF",
+          color: "#00E5FF",
+          fontSize: 13,
+          fontWeight: 700,
           letterSpacing: "0.06em",
+          fontFamily: "monospace",
         }}
       >
-        {resume.profile.monogram}
+        TS
       </div>
     ),
     { ...size }

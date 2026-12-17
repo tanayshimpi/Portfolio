@@ -1,31 +1,41 @@
-import type { Metadata, Viewport } from "next";
-import { instrumentSerif, geistSans, geistMono } from "./fonts";
+import type { Metadata } from "next";
+import { geistMono, geistSans, instrumentSerif } from "@/app/fonts";
+import { Loader } from "@/components/Loader";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { PersistentCanvas } from "@/components/canvas/PersistentCanvas";
 import { resume } from "@/content/resume";
-import { COLORS } from "@/lib/constants";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${resume.profile.fullName} — ${resume.profile.conceptName}`,
-  description: `${resume.profile.tagline} ${resume.profile.heroSubheading}`,
+  title: `${resume.profile.brandName} — ${resume.profile.brandTagline} | ${resume.profile.fullName}`,
+  description: `${resume.profile.heroDescription} ${resume.profile.philosophy}`,
+  keywords: [
+    "Tanay Nitin Shimpi",
+    "PGDM Research & Business Analytics",
+    "WeSchool",
+    "Welingkar",
+    "AI",
+    "Operations Research",
+    "Business Analytics",
+    "Finance",
+    "Frontend Developer",
+    "Next.js",
+    "Three.js",
+  ],
   openGraph: {
-    title: `${resume.profile.fullName} — ${resume.profile.conceptName}`,
-    description: `${resume.profile.tagline} ${resume.profile.positioningStatement}`,
     type: "website",
+    title: `${resume.profile.brandName} — ${resume.profile.brandTagline} | ${resume.profile.fullName}`,
+    description: resume.profile.heroDescription,
+    siteName: `${resume.profile.brandName} | ${resume.profile.displayName}`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${resume.profile.fullName} — ${resume.profile.conceptName}`,
-    description: resume.profile.tagline,
+    title: `${resume.profile.brandName} — ${resume.profile.brandTagline} | ${resume.profile.fullName}`,
+    description: resume.profile.heroDescription,
   },
-};
-
-export const viewport: Viewport = {
-  themeColor: COLORS.background,
-  width: "device-width",
-  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -38,14 +48,18 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="bg-background text-foreground antialiased selection:bg-accent/25 selection:text-foreground">
+      <body className="min-h-screen bg-background text-foreground font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-accent focus:ring-1 focus:ring-accent"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-cyan focus:ring-1 focus:ring-cyan"
         >
           Skip to content
         </a>
-        {children}
+        <SmoothScrollProvider>
+          <Loader />
+          <PersistentCanvas />
+          <div className="relative z-10">{children}</div>
+        </SmoothScrollProvider>
       </body>
     </html>
   );
