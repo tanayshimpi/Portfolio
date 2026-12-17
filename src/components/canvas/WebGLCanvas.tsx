@@ -34,7 +34,6 @@ export function WebGLCanvas() {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // Static accessible fallback when WebGL is unavailable or reduced motion is preferred
   if (!webglReady || reducedMotion) {
     return (
       <div
@@ -42,30 +41,28 @@ export function WebGLCanvas() {
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            "radial-gradient(60% 45% at 50% 42%, rgba(201, 160, 240, 0.14) 0%, rgba(6, 5, 7, 0) 72%)",
+            "radial-gradient(50% 45% at 72% 45%, rgba(201, 160, 240, 0.11) 0%, rgba(6, 5, 7, 0) 70%)",
         }}
       />
     );
   }
 
-  const particleCount = isMobile ? 2000 : 8000;
+  const particleCount = isMobile ? 1100 : 3200;
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
       <Canvas
         dpr={[1, PERFORMANCE.maxDpr]}
-        camera={{ position: [0, 0.25, 7.2], fov: 44, near: 0.1, far: 45 }}
+        camera={{ position: [0, 0, 7.6], fov: 40, near: 0.1, far: 40 }}
         gl={{
-          antialias: !isMobile,
+          antialias: true,
           alpha: true,
           powerPreference: "high-performance",
-          toneMapping: 4, // ACESFilmicToneMapping
-          toneMappingExposure: 1.05,
         }}
       >
         <SignalThreadScene
           particleCount={particleCount}
-          enableBloom={!isMobile}
+          isMobile={isMobile}
         />
       </Canvas>
     </div>

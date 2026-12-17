@@ -1,6 +1,7 @@
 /**
- * Deterministic 7-stage sculptural morph targets for the Signal-to-Decision
- * GPU particle nebula (Prologue -> 5 Acts -> TS Monogram Resolution).
+ * Clean, geometrically pure 6-stage morph targets for "The Quantitative Instrument".
+ * Designed to sit calmly off-center (right viewport on desktop) with zero distortion
+ * or overlapping clutter.
  */
 
 function mulberry32(seed: number): () => number {
@@ -14,191 +15,122 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-export interface MorphTargetBuffers {
+export interface InstrumentBuffers {
   targets: Float32Array[];
   alertFlags: Float32Array;
   seeds: Float32Array;
 }
 
-export function buildMorphTargets(count: number): MorphTargetBuffers {
+export function buildInstrumentTargets(count: number): InstrumentBuffers {
   const rand = mulberry32(20260529);
 
-  const prologue = new Float32Array(count * 3);
+  const hero = new Float32Array(count * 3);
   const signal = new Float32Array(count * 3);
   const capital = new Float32Array(count * 3);
   const flow = new Float32Array(count * 3);
   const intelligence = new Float32Array(count * 3);
   const build = new Float32Array(count * 3);
-  const resolution = new Float32Array(count * 3);
 
   const alertFlags = new Float32Array(count);
   const seeds = new Float32Array(count);
 
+  const gridSide = Math.ceil(Math.sqrt(count));
+
   for (let i = 0; i < count; i++) {
-    const t = i / count;
     const i3 = i * 3;
+    const t = i / count;
     const r1 = rand();
     const r2 = rand();
-    const r3 = rand();
-    seeds[i] = rand();
+    seeds[i] = r1;
 
-    // 0. PROLOGUE — Breathing Vesper vortex orb + outer cosmic halo
+    // 0. HERO — Precision Fibonacci orbital sphere + clean equatorial meridian
     {
-      const phi = Math.acos(1 - 2 * r1);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const isHalo = i % 5 === 0;
-      const rad = isHalo ? 3.4 + r2 * 2.4 : 1.7 + r2 * 1.15;
-      const twist = rad * 0.45;
-      prologue[i3] = rad * Math.sin(phi) * Math.cos(theta + twist);
-      prologue[i3 + 1] = rad * Math.cos(phi) * (isHalo ? 0.35 : 0.92);
-      prologue[i3 + 2] = rad * Math.sin(phi) * Math.sin(theta + twist);
-    }
-
-    // 1. ACT I: SIGNAL (Analytics) — Spiral galaxy distribution; 56.3% late orders glow coral
-    {
-      const isLate = r1 < 0.563;
-      alertFlags[i] = isLate ? 1.0 : 0.0;
-      const arms = 3;
-      const armIndex = i % arms;
-      const dist = Math.pow(r2, 0.7) * 5.8;
-      const spin = dist * 0.92 + (armIndex * Math.PI * 2) / arms;
-      const scatter = (r3 - 0.5) * (0.45 + dist * 0.14);
-      signal[i3] = Math.cos(spin) * dist + scatter;
-      signal[i3 + 1] =
-        (isLate ? -0.35 : 0.35) +
-        Math.sin(dist * 1.1) * 0.42 +
-        (r3 - 0.5) * 0.55;
-      signal[i3 + 2] = Math.sin(spin) * dist * 0.72 + scatter * 0.6;
-    }
-
-    // 2. ACT II: CAPITAL (Finance) — Concentric DuPont rings (left) + 3D skyline pillars (right)
-    {
-      if (i < count * 0.58) {
-        const ringIdx = i % 4;
-        const radius = 1.15 + ringIdx * 0.62;
-        const angle = (i / (count * 0.58)) * Math.PI * 2 * 11;
-        const tilt = ringIdx * 0.22;
-        const x = Math.cos(angle) * radius;
-        const y = Math.sin(angle) * radius;
-        capital[i3] = -2.2 + x;
-        capital[i3 + 1] = y * Math.cos(tilt) + (r1 - 0.5) * 0.14;
-        capital[i3 + 2] = y * Math.sin(tilt) + (ringIdx - 1.5) * 0.35;
+      if (i < count * 0.82) {
+        const idx = i;
+        const total = count * 0.82;
+        const y = 1 - (idx / (total - 1)) * 2;
+        const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = Math.PI * (3 - Math.sqrt(5)) * idx;
+        const R = 2.05;
+        hero[i3] = Math.cos(theta) * radiusAtY * R;
+        hero[i3 + 1] = y * R;
+        hero[i3 + 2] = Math.sin(theta) * radiusAtY * R;
       } else {
-        const bars = 8;
-        const b = i % bars;
-        const heights = [1.5, 2.3, 2.0, 3.6, 2.9, 3.2, 2.1, 2.7];
-        const h = heights[b];
-        capital[i3] = 0.65 + b * 0.54 + (r1 - 0.5) * 0.26;
-        capital[i3 + 1] = -1.8 + r2 * h;
-        capital[i3 + 2] = (r3 - 0.5) * 0.55;
+        // Crisp tilted meridian ring
+        const a = ((i - count * 0.82) / (count * 0.18)) * Math.PI * 2;
+        const R = 2.55;
+        hero[i3] = Math.cos(a) * R;
+        hero[i3 + 1] = Math.sin(a) * R * 0.32;
+        hero[i3 + 2] = Math.sin(a) * R * 0.94;
       }
     }
 
-    // 3. ACT III: FLOW (Operations) — 3 dark-store vortex nodes + high-speed queueing ribbons
+    // 1. ACT I: SIGNAL (Analytics) — Clean 3D topographic wave; 56.3% late orders in coral trough
+    {
+      const gx = (i % gridSide) / gridSide - 0.5;
+      const gz = Math.floor(i / gridSide) / gridSide - 0.5;
+      const x = gx * 4.8;
+      const z = gz * 3.6;
+      const wave =
+        Math.sin(x * 1.15) * Math.cos(z * 1.15) * 0.65 +
+        Math.sin((x + z) * 0.8) * 0.28;
+      // Clean deterministic split: 56.3% of points lie in the coral "late" zone
+      const isLate = gx + 0.5 < 0.563;
+      alertFlags[i] = isLate ? 1.0 : 0.0;
+      signal[i3] = x;
+      signal[i3 + 1] = wave + (isLate ? -0.35 : 0.35);
+      signal[i3 + 2] = z * 0.85;
+    }
+
+    // 2. ACT II: CAPITAL (Finance) — 3 clean concentric tilted DuPont rings (Margin · Turnover · Leverage)
+    {
+      const ring = i % 3;
+      const radius = 1.1 + ring * 0.68;
+      const angle = (i / count) * Math.PI * 2 * 18;
+      const tiltX = 0.42 + ring * 0.14;
+      const px = Math.cos(angle) * radius;
+      const py = Math.sin(angle) * radius;
+      capital[i3] = px;
+      capital[i3 + 1] = py * Math.cos(tiltX);
+      capital[i3 + 2] = py * Math.sin(tiltX) + (ring - 1) * 0.25;
+    }
+
+    // 3. ACT III: FLOW (Operations) — 3 clean parallel laminar streams (3 dark stores)
     {
       const lane = i % 3;
-      const hubX = (lane - 1) * 3.1;
-      const hubY = (lane === 1 ? 0.5 : -0.45);
-      if (i % 4 === 0) {
-        // Dark-store hub vortex
-        const a = r1 * Math.PI * 2;
-        const rad = 0.45 + r2 * 0.75;
-        flow[i3] = hubX + Math.cos(a) * rad;
-        flow[i3 + 1] = hubY + Math.sin(a) * rad;
-        flow[i3 + 2] = (r3 - 0.5) * 0.6;
-      } else {
-        // Continuous queueing flow stream across all 3 hubs
-        const u = (t - 0.5) * 11.2;
-        const laneY = (lane - 1) * 1.45;
-        const pinch = 0.18 + 0.45 * Math.exp(-Math.pow((u - hubX) * 0.9, 2));
-        flow[i3] = u;
-        flow[i3 + 1] = laneY + Math.sin(u * 1.15 + lane * 1.4) * 0.38 + (r1 - 0.5) * pinch;
-        flow[i3 + 2] = Math.cos(u * 0.85 + lane) * 0.75 + (r2 - 0.5) * 0.25;
-      }
+      const u = (t - 0.5) * 5.4;
+      const laneY = (lane - 1) * 1.15;
+      const spread = (r2 - 0.5) * 0.16;
+      flow[i3] = u;
+      flow[i3 + 1] = laneY + Math.sin(u * 1.25 + lane * 1.1) * 0.26 + spread;
+      flow[i3 + 2] = Math.cos(u * 0.9 + lane) * 0.45 + (r1 - 0.5) * 0.14;
     }
 
-    // 4. ACT IV: INTELLIGENCE (AI) — Volumetric 3D neural brain / cortical lattice
+    // 4. ACT IV: INTELLIGENCE (AI) — Structured geodesic latitude/longitude neural sphere
     {
-      const hemisphere = i % 2 === 0 ? 1 : -1;
-      const u = r1 * Math.PI * 2;
-      const v = Math.acos(2 * r2 - 1);
-      // Cortical folds via multi-frequency harmonic ripples
-      const fold =
-        1.0 +
-        0.14 * Math.sin(u * 5.0) * Math.sin(v * 4.0) +
-        0.08 * Math.cos(u * 9.0 + v * 6.0);
-      const rx = 2.45 * fold;
-      const ry = 1.95 * fold;
-      const rz = 2.15 * fold;
-      const shell = 0.78 + r3 * 0.26;
-      intelligence[i3] =
-        hemisphere * (0.28 + Math.abs(Math.sin(v) * Math.cos(u)) * rx * shell);
-      intelligence[i3 + 1] = Math.cos(v) * ry * shell;
-      intelligence[i3 + 2] = Math.sin(v) * Math.sin(u) * rz * shell;
+      const rings = 14;
+      const ringIdx = i % rings;
+      const v = ((ringIdx + 0.5) / rings) * Math.PI;
+      const u = (Math.floor(i / rings) / Math.ceil(count / rings)) * Math.PI * 2;
+      const R = 2.0 + 0.12 * Math.sin(u * 6.0) * Math.sin(v * 4.0);
+      intelligence[i3] = R * Math.sin(v) * Math.cos(u);
+      intelligence[i3 + 1] = R * Math.cos(v);
+      intelligence[i3 + 2] = R * Math.sin(v) * Math.sin(u);
     }
 
-    // 5. ACT V: BUILD (Technology) — Double-helix braided code strands + orbital stack ring
+    // 5. ACT V: BUILD & CLOSING — Minimal architectural concentric halo rings
     {
-      if (i < count * 0.64) {
-        const strand = i % 2 === 0 ? 1 : -1;
-        const local = i / (count * 0.64);
-        const u = local * Math.PI * 7.5;
-        const isRung = i % 11 === 0;
-        if (isRung) {
-          const bridge = (r1 - 0.5) * 2.0;
-          build[i3] = (local - 0.5) * 10.2;
-          build[i3 + 1] = Math.sin(u) * 1.35 * bridge;
-          build[i3 + 2] = Math.cos(u) * 1.35 * bridge;
-        } else {
-          build[i3] = (local - 0.5) * 10.2;
-          build[i3 + 1] = Math.sin(u) * 1.35 * strand + (r1 - 0.5) * 0.14;
-          build[i3 + 2] = Math.cos(u) * 1.35 * strand + (r2 - 0.5) * 0.14;
-        }
-      } else {
-        const orbitU = ((i - count * 0.64) / (count * 0.36)) * Math.PI * 2;
-        const rad = 3.55 + (r1 - 0.5) * 0.28;
-        build[i3] = Math.cos(orbitU) * rad;
-        build[i3 + 1] = Math.sin(orbitU) * 1.85 + (r2 - 0.5) * 0.14;
-        build[i3 + 2] = Math.sin(orbitU * 2.0) * 1.1;
-      }
-    }
-
-    // 6. RESOLUTION — Closed luminous lavender halo ring + crisp geometric "TS" monogram
-    {
-      if (i < count * 0.56) {
-        const a = (i / (count * 0.56)) * Math.PI * 2;
-        const ringRad = 2.65 + (r1 - 0.5) * 0.14;
-        resolution[i3] = Math.cos(a) * ringRad;
-        resolution[i3 + 1] = Math.sin(a) * ringRad;
-        resolution[i3 + 2] = (r2 - 0.5) * 0.16;
-      } else if (i < count * 0.78) {
-        // Monogram "T"
-        const local = (i - count * 0.56) / (count * 0.22);
-        if (local < 0.45) {
-          const u = local / 0.45;
-          resolution[i3] = -1.55 + u * 1.38;
-          resolution[i3 + 1] = 0.95 + (r1 - 0.5) * 0.08;
-          resolution[i3 + 2] = (r2 - 0.5) * 0.08;
-        } else {
-          const u = (local - 0.45) / 0.55;
-          resolution[i3] = -0.86 + (r1 - 0.5) * 0.08;
-          resolution[i3 + 1] = 0.95 - u * 1.9;
-          resolution[i3 + 2] = (r2 - 0.5) * 0.08;
-        }
-      } else {
-        // Monogram "S"
-        const u = (i - count * 0.78) / (count * 0.22);
-        const sTheta = u * Math.PI * 2.0 - Math.PI * 0.5;
-        const curveX = Math.cos(sTheta) * 0.56 * (u < 0.5 ? 1 : -1);
-        resolution[i3] = 0.82 + curveX + (r1 - 0.5) * 0.07;
-        resolution[i3 + 1] = 0.95 - u * 1.9 + (r2 - 0.5) * 0.06;
-        resolution[i3 + 2] = (r3 - 0.5) * 0.08;
-      }
+      const tier = i % 4;
+      const R = 1.05 + tier * 0.48;
+      const a = (i / count) * Math.PI * 2 * 14;
+      build[i3] = Math.cos(a) * R;
+      build[i3 + 1] = Math.sin(a) * R;
+      build[i3 + 2] = (tier - 1.5) * 0.35;
     }
   }
 
   return {
-    targets: [prologue, signal, capital, flow, intelligence, build, resolution],
+    targets: [hero, signal, capital, flow, intelligence, build],
     alertFlags,
     seeds,
   };
