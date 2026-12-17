@@ -22,7 +22,7 @@ export function ContactSection() {
     { label: "LinkedIn", href: resume.profile.links.linkedin },
     { label: "GitHub", href: resume.profile.links.github },
     { label: "Resume PDF", href: resume.profile.links.resumePdf },
-  ];
+  ].filter((item) => item.href !== "TODO");
 
   return (
     <footer
@@ -76,27 +76,20 @@ export function ContactSection() {
             </div>
 
             <div className="flex flex-wrap items-center gap-5 font-mono text-xs">
-              {links.map((item) =>
-                item.href === "TODO" ? (
-                  <span
-                    key={item.label}
-                    className="text-subtle"
-                    title="Update link in src/content/resume.ts"
-                  >
-                    {item.label} (TODO)
-                  </span>
-                ) : (
+              {links.map((item) => {
+                const isExternal = item.href.startsWith("http");
+                return (
                   <a
                     key={item.label}
                     href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
                     className="text-muted transition-colors hover:text-cyan"
                   >
                     {item.label}
                   </a>
-                )
-              )}
+                );
+              })}
             </div>
           </div>
         </GlassWindow>
